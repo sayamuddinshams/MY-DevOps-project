@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+EKS-MERN-Project/student-teacher-app/build/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+
+# Terraform state & local files
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+.terraform.lock.hcl
+
+# Logs & OS/editor files
+*.log
+npm-debug.log*
+*.stackdump
+.DS_Store
+Thumbs.db

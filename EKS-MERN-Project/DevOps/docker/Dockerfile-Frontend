@@ -1,0 +1,29 @@
+# Stage 1: Build React production bundle
+FROM node:20-alpine AS build
+
+WORKDIR /app
+
+COPY package*.json ./
+
+RUN npm ci --legacy-peer-deps || npm install --legacy-peer-deps
+
+COPY . .
+
+ENV NODE_OPTIONS=--openssl-legacy-provider
+
+RUN npm run build
+
+# Stage 2: Serve static files via Nginx on port 3000
+FROM nginx:1.27-alpine
+
+RUN rm -f /etc/nginx/conf.d/default.conf
+
+COPY --from=build /app/build /usr/share/nginx/html
+COPY docker-entrypoint.sh /docker-entrypoint.d/40-configure-frontend.sh
+
+RUN sed -i 's/\r$//' /docker-entrypoint.d/40-configure-frontend.sh && \
+    chmod +x /docker-entrypoint.d/40-configure-frontend.sh
+
+EXPOSE 3000
+
+CMD ["nginx", "-g", "daemon off;"]

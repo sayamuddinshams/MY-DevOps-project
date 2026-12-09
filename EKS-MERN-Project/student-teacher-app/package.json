@@ -2,7 +2,7 @@
   "name": "student-teacher-app",
   "version": "1.0.0",
   "private": true,
-  "author": "sayamuddinshams",
+  "author": "Faheem Karim",
   "dependencies": {
     "@testing-library/jest-dom": "^6.4.8",
     "@testing-library/react": "^16.0.0",

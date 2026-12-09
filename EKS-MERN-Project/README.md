@@ -1,5 +1,8 @@
 # Student–Teacher 3-Tier Application (Docker Compose + AWS EKS)
 
+**Author:** Faheem Karim  
+**Repository:** https://github.com/sayamuddinshams/MY-DevOps-project
+
 A 3-tier web application with a **React** frontend (served via Nginx), **Node.js / Express** backend API, and **MySQL 8.0** database—configured for local development with **Docker Compose** and cloud deployment on **AWS EKS** via **Terraform** and **Kubernetes manifests**.
 
 ## Architecture
